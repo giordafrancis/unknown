@@ -3,7 +3,7 @@ project:
 
 website:
   title: "cloakdf"
-  site-url: "https://frangs.github.io/cloakdf"
-  description: ""
-  repo-branch: main
-  repo-url: "https://github.com/frangs/cloakdf"
+  site-url: "https://giordafrancis.github.io/cloakdf"
+  description: "Pseudonymisation/anonymisation engine with encrypted mapping storage"
+  repo-branch: master
+  repo-url: "https://github.com/giordafrancis/cloakdf"
