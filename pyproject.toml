@@ -15,7 +15,7 @@ classifiers = [
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3 :: Only",
 ]
-dependencies = ["cryptography", "pandas"]
+ dependencies = ["cryptography", "pandas", "transformers", "torch"]
 
 [project.urls]
 Repository = "https://github.com/giordafrancis/cloakdf"

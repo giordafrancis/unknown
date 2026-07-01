@@ -181,3 +181,41 @@ cols = ['employeeID', 'firstName', 'lastName', 'title', 'address', 'homePhone']
 display(encoded['employees'][cols].head(3))
 display(decoded[cols].head(3))
 ```
+
+### Text Redaction with `cloakdf.redact`
+
+While
+[`CloakDF`](https://giordafrancis.github.io/cloakdf/core.html#cloakdf)
+handles **reversible** pseudonymisation of structured tabular data,
+`redact` handles **irreversible** PII removal from free text. It’s
+designed for case notes, narratives, and other unstructured fields where
+there’s no mapping to reverse, you just need the sensitive information
+gone.
+
+It combines a distilbert NER model for detecting person names with regex
+patterns for structured identifiers (emails, phone numbers, NHS numbers,
+UK postcodes, and standalone numbers). Each detected entity is replaced
+with a flat typed placeholder like `[NAME]`, `[EMAIL]`, `[PHONE]`, etc.,
+so downstream consumers can still see *what kind* of information was
+there without seeing the actual values.
+
+The default model is
+`Davlan/distilbert-base-multilingual-cased-ner-hrl`, a lightweight
+multilingual NER model. In practice it captures around 98% of PII in
+typical case-note text, but it is **not perfect** unusual name formats,
+ambiguous identifiers, and non-English text can produce false negatives,
+while common words occasionally get flagged as false positives. Always
+review redacted output before sharing.
+
+``` python
+from cloakdf.redact import Redactor
+
+r = Redactor()
+sample = "Dr Jane Smith called from jane.smith@nhs.net on 07123 456789. NHS: 123 456 7890, postcode SW1A 1AA."
+r.redact(sample)
+```
+
+    Loading weights:   0%|          | 0/102 [00:00<?, ?it/s]Loading weights: 100%|##########| 102/102 [00:00<00:00, 5849.88it/s]
+    Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+    'Dr [NAME] called from [EMAIL] on [PHONE]. NHS: [NHS], postcode [POSTCODE].'

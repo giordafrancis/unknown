@@ -15,4 +15,9 @@ d = { 'settings': { 'branch': 'master',
                               'cloakdf.core.CloakDF.generate_key': ('core.html#cloakdf.generate_key', 'cloakdf/core.py'),
                               'cloakdf.core.CloakDF.load': ('core.html#cloakdf.load', 'cloakdf/core.py'),
                               'cloakdf.core.CloakDF.load_key': ('core.html#cloakdf.load_key', 'cloakdf/core.py'),
-                              'cloakdf.core.CloakDF.save': ('core.html#cloakdf.save', 'cloakdf/core.py')}}}
+                              'cloakdf.core.CloakDF.save': ('core.html#cloakdf.save', 'cloakdf/core.py')},
+            'cloakdf.redact': { 'cloakdf.redact.Redactor': ('redact.html#redactor', 'cloakdf/redact.py'),
+                                'cloakdf.redact.Redactor.__init__': ('redact.html#redactor.__init__', 'cloakdf/redact.py'),
+                                'cloakdf.redact.Redactor._names': ('redact.html#redactor._names', 'cloakdf/redact.py'),
+                                'cloakdf.redact.Redactor._regex': ('redact.html#redactor._regex', 'cloakdf/redact.py'),
+                                'cloakdf.redact.Redactor.redact': ('redact.html#redactor.redact', 'cloakdf/redact.py')}}}
